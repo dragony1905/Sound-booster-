@@ -45,7 +45,7 @@ final class Effects {
 
     void apply(Context c) {
         SharedPreferences p = Prefs.of(c);
-        int mb = Prefs.boost(c) * Prefs.MB_PER_PERCENT;
+        int mb = Prefs.gainMb(Prefs.boost(c));
         if (loudness != null) try { loudness.setTargetGain(mb); toggle(loudness, mb > 0); } catch (Throwable ignored) { }
         if (dynamics != null && Build.VERSION.SDK_INT >= 28) try {
             dynamics.setInputGainAllChannelsTo(mb / 100f);

@@ -66,8 +66,8 @@ public class BoostService extends Service {
 
         if (STOP.equals(a)) { stopSelf(); return START_NOT_STICKY; }
         // Bildirimden artırma, ekrandaki yüksek seviye onayını atlayamaz.
-        if (UP.equals(a)) Prefs.setBoost(this, Math.min(Prefs.boost(this) + 10, Prefs.limit(this)));
-        if (DOWN.equals(a)) Prefs.setBoost(this, Prefs.boost(this) - 10);
+        if (UP.equals(a)) Prefs.setBoost(this, Math.min(Prefs.step(Prefs.boost(this), 1), Prefs.limit(this)));
+        if (DOWN.equals(a)) Prefs.setBoost(this, Prefs.step(Prefs.boost(this), -1));
 
         boolean alt = Prefs.of(this).getBoolean("alt", false);
         if (chains.size() > 0 && alt != engineAlt) {
@@ -103,7 +103,7 @@ public class BoostService extends Service {
                 .setContentTitle("Ses Yükseltici açık")
                 .setContentText("Yükseltme: %" + Prefs.boost(this))
                 .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
-                .addAction(action("−10", DOWN, 1)).addAction(action("+10", UP, 2)).addAction(action("Kapat", STOP, 3))
+                .addAction(action("Azalt", DOWN, 1)).addAction(action("Artır", UP, 2)).addAction(action("Kapat", STOP, 3))
                 .build();
     }
 

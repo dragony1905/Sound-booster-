@@ -22,6 +22,14 @@ final class DialView extends View {
 
     DialView(Context c) { super(c); setContentDescription("Yükseltme kadranı"); }
 
+    // Kadranın ilk üçte ikisi %0–200 (ince ayar), son üçte biri %200–2000.
+    private static float fraction(int v) {
+        return v <= Prefs.HIGH ? v * (2f / 3) / Prefs.HIGH : 2f / 3 + (v - Prefs.HIGH) / 3f / (Prefs.MAX_BOOST - Prefs.HIGH);
+    }
+    private static int valueAt(float f) {
+        if (f <= 2f / 3) return Math.round(f * 1.5f * Prefs.HIGH);
+        return Math.round((Prefs.HIGH + (f - 2f / 3) * 3 * (Prefs.MAX_BOOST - Prefs.HIGH)) / 10) * 10;
+    }
     void setValue(int v) { value = v; invalidate(); }
     int getValue() { return value; }
 
@@ -38,10 +46,10 @@ final class DialView extends View {
         p.setShader(null); p.setColor(0xFF232733);
         c.drawArc(arc, 135, 270, false, p);
         SweepGradient g = new SweepGradient(cx, cy, new int[]{0xFF4FE3C1, 0xFFFFC857, 0xFFFF5D73, 0xFFFF5D73},
-                new float[]{0f, .45f, .75f, 1f});
+                new float[]{0f, .3f, .6f, 1f});
         Matrix m = new Matrix(); m.setRotate(125, cx, cy); g.setLocalMatrix(m);
         p.setShader(g);
-        float sweep = 270f * value / Prefs.MAX_BOOST;
+        float sweep = 270f * fraction(value);
         if (value > 0) c.drawArc(arc, 135, sweep, false, p);
         p.setShader(null); p.setStyle(Paint.Style.FILL); p.setColor(0xFFFFFFFF);
         double a = Math.toRadians(135 + sweep);
@@ -49,7 +57,7 @@ final class DialView extends View {
         p.setTextAlign(Paint.Align.CENTER); p.setFakeBoldText(true); p.setTextSize(r * .46f);
         c.drawText("%" + value, cx, cy + r * .1f, p);
         p.setFakeBoldText(false); p.setTextSize(15 * d); p.setColor(0xFF9AA1B2);
-        c.drawText(value == 0 ? "yükseltme yok" : "+" + (value / 10) + " dB kazanç", cx, cy + r * .38f, p);
+        c.drawText(value == 0 ? "yükseltme yok" : "+" + (Prefs.gainMb(value) / 100) + " dB kazanç", cx, cy + r * .38f, p);
     }
 
     private float angle(MotionEvent e) {
@@ -63,15 +71,15 @@ final class DialView extends View {
                 float dx = e.getX() - getWidth() / 2f, dy = e.getY() - getHeight() / 2f;
                 if (Math.hypot(dx, dy) > Math.min(getWidth(), getHeight()) / 2f) return false;
                 getParent().requestDisallowInterceptTouchEvent(true);
-                lastAngle = angle(e); exact = value;
+                lastAngle = angle(e); exact = fraction(value);
                 return true;
             case MotionEvent.ACTION_MOVE:
                 float now = angle(e), delta = now - lastAngle;
                 if (delta > 180) delta -= 360;
                 if (delta < -180) delta += 360;
                 lastAngle = now;
-                exact = Math.max(0, Math.min(Prefs.MAX_BOOST, exact + delta * Prefs.MAX_BOOST / 270f));
-                int v = Math.round(exact);
+                exact = Math.max(0, Math.min(1, exact + delta / 270f));
+                int v = valueAt(exact);
                 if (v != value) {
                     if (v / 10 != value / 10) performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                     value = v; invalidate();

@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         root.addView(power, new LinearLayout.LayoutParams(-1, dp(56)));
 
         LinearLayout presets = new LinearLayout(this);
-        for (int p : new int[]{0, 30, 60, 100, 150, 200}) {
+        for (int p : new int[]{0, 60, 200, 500, 1000, 2000}) {
             Button chip = button("%" + p, v -> choose(p));
             chip.setTextSize(13);
             chip.setPadding(0, 0, 0, 0);
@@ -191,11 +191,14 @@ public class MainActivity extends Activity {
     private void confirmLoud(int target) {
         if (askingLoud) return;
         askingLoud = true;
+        boolean extreme = target > Prefs.HIGH;
         new AlertDialog.Builder(this)
-                .setTitle("Yüksek seviye")
-                .setMessage("%" + Prefs.SAFE + " üstü işitmene ve hoparlöre zarar verebilir, ses de bozulabilir. Yine de açılsın mı?")
+                .setTitle(extreme ? "Aşırı seviye" : "Yüksek seviye")
+                .setMessage(extreme
+                        ? "%" + Prefs.HIGH + " üstünde ses ciddi şekilde bozulur; hoparlör veya kulaklık yanabilir, işitmen kalıcı zarar görebilir. Yine de açılsın mı?"
+                        : "%" + Prefs.SAFE + " üstü işitmene ve hoparlöre zarar verebilir, ses de bozulabilir. Yine de açılsın mı?")
                 .setPositiveButton("Anladım, aç", (d, w) -> {
-                    Prefs.of(this).edit().putBoolean("loudOk", true).apply();
+                    Prefs.of(this).edit().putBoolean("loudOk", true).putBoolean("extremeOk", extreme || limit() > Prefs.HIGH).apply();
                     choose(target);
                 })
                 .setNegativeButton("Vazgeç", null)
