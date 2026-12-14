@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dragony1905/apk/raw/sound-booster/dist/SesYukseltici.apk"><img src="https://img.shields.io/badge/Android-APK%20indir-4FE3C1?style=for-the-badge&logo=android&logoColor=white" alt="APK indir"></a>
+  <a href="https://github.com/dragony1905/Sound-booster-/raw/main/dist/SesYukseltici.apk"><img src="https://img.shields.io/badge/Android-APK%20indir-4FE3C1?style=for-the-badge&logo=android&logoColor=white" alt="APK indir"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/dragony1905/apk/actions/workflows/sound-booster.yml"><img src="https://github.com/dragony1905/apk/actions/workflows/sound-booster.yml/badge.svg?branch=sound-booster" alt="Derleme durumu"></a>
+  <a href="https://github.com/dragony1905/Sound-booster-/actions/workflows/sound-booster.yml"><img src="https://github.com/dragony1905/Sound-booster-/actions/workflows/sound-booster.yml/badge.svg?branch=main" alt="Derleme durumu"></a>
   <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84" alt="Android 7.0+">
   <img src="https://img.shields.io/badge/reklam-yok-22A06B" alt="Reklam yok">
   <img src="https://img.shields.io/badge/internet%20izni-yok-22A06B" alt="İnternet izni yok">
@@ -34,7 +34,7 @@
 
 ## ⬇️ Kurulum
 
-1. [**SesYukseltici.apk**](https://github.com/dragony1905/apk/raw/sound-booster/dist/SesYukseltici.apk) dosyasını indir ve telefonda aç.
+1. [**SesYukseltici.apk**](https://github.com/dragony1905/Sound-booster-/raw/main/dist/SesYukseltici.apk) dosyasını indir ve telefonda aç.
 2. İstenirse tarayıcına ya da dosya yöneticine **"Bilinmeyen uygulamaları yükle"** izni ver.
 3. Play Protect uyarırsa **"Yine de yükle"**ye dokun. Mağaza dışından gelen uygulamalarda bu uyarı çıkabilir.
 4. Uygulamayı aç, bildirim iznini ver, müziği başlat ve kadranı yavaşça artır.

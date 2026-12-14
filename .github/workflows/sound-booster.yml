@@ -1,7 +1,7 @@
 name: Sound booster APK
 on:
   push:
-    branches: [ sound-booster ]
+    branches: [ main ]
     paths: [ 'app/**', '*.gradle', 'gradle.properties', '.github/**' ]
   workflow_dispatch:
 permissions:
