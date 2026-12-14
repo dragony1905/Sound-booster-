@@ -218,6 +218,8 @@ public class MainActivity extends Activity {
         status.setTextColor(on && !BoostService.supported ? 0xFFFF5D73 : on ? ACCENT : MUTED);
     }
 
+    // API 33 altında bayrak yok; yayın yalnızca ekranı tazeler, sahtesi zararsız.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     @Override protected void onStart() {
         super.onStart();
         IntentFilter f = new IntentFilter(BoostService.CHANGED);
