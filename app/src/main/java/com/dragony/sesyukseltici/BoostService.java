@@ -44,6 +44,8 @@ public class BoostService extends Service {
 
     @Override public IBinder onBind(Intent i) { return null; }
 
+    // API 33 altında bayrak yok; yayınlar başka uygulamalardan geldiği için alıcı zaten dışa açık olmalı.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     @Override public void onCreate() {
         super.onCreate();
         IntentFilter f = new IntentFilter(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION);
