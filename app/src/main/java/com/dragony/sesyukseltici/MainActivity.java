@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.function.IntConsumer;
 
 public class MainActivity extends Activity {
-    private static final int SAFE = 60, ACCENT = 0xFF4FE3C1, CARD = 0xFF181B24, MUTED = 0xFF9AA1B2;
+    private static final int ACCENT = 0xFF4FE3C1, CARD = 0xFF181B24, MUTED = 0xFF9AA1B2;
 
     private DialView dial;
     private Button power;
@@ -186,14 +186,14 @@ public class MainActivity extends Activity {
         if (!BoostService.running && v > 0) turnOn(); else push();
     }
 
-    private int limit() { return Prefs.of(this).getBoolean("loudOk", false) ? Prefs.MAX_BOOST : SAFE; }
+    private int limit() { return Prefs.limit(this); }
 
     private void confirmLoud(int target) {
         if (askingLoud) return;
         askingLoud = true;
         new AlertDialog.Builder(this)
                 .setTitle("Yüksek seviye")
-                .setMessage("%" + SAFE + " üstü işitmene ve hoparlöre zarar verebilir, ses de bozulabilir. Yine de açılsın mı?")
+                .setMessage("%" + Prefs.SAFE + " üstü işitmene ve hoparlöre zarar verebilir, ses de bozulabilir. Yine de açılsın mı?")
                 .setPositiveButton("Anladım, aç", (d, w) -> {
                     Prefs.of(this).edit().putBoolean("loudOk", true).apply();
                     choose(target);

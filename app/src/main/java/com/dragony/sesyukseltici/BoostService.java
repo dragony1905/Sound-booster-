@@ -65,7 +65,8 @@ public class BoostService extends Service {
         else startForeground(1, notification());
 
         if (STOP.equals(a)) { stopSelf(); return START_NOT_STICKY; }
-        if (UP.equals(a)) Prefs.setBoost(this, Prefs.boost(this) + 10);
+        // Bildirimden artırma, ekrandaki yüksek seviye onayını atlayamaz.
+        if (UP.equals(a)) Prefs.setBoost(this, Math.min(Prefs.boost(this) + 10, Prefs.limit(this)));
         if (DOWN.equals(a)) Prefs.setBoost(this, Prefs.boost(this) - 10);
 
         boolean alt = Prefs.of(this).getBoolean("alt", false);
