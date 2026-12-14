@@ -30,13 +30,18 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: bash .github/test.sh
-      - name: APK ve ekran görüntüsünü dala koy
+      - name: Sınama çıktıları
         if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: sinama, path: out/, if-no-files-found: ignore }
+      - name: APK'yı dala koy
         run: |
           mkdir -p dist
-          [ "${{ job.status }}" = success ] && cp app/build/outputs/apk/release/app-release.apk dist/SesYukseltici.apk
-          cp out/* dist/ 2>/dev/null || true
+          cp app/build/outputs/apk/release/app-release.apk dist/SesYukseltici.apk
+          (cd dist && sha256sum SesYukseltici.apk > SesYukseltici.apk.sha256)
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add dist
-          git commit -m "Derleme çıktısı [skip ci]" && git push || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Derleme çıktısı [skip ci]"
+          git push
