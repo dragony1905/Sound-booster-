@@ -9,10 +9,10 @@ sleep 8
 adb exec-out screencap -p > out/ekran-kapali.png
 # "%60" düğmesine dokun: servis açılmalı
 adb shell uiautomator dump /sdcard/ui.xml
-adb pull /sdcard/ui.xml out/ui.xml
+adb pull /sdcard/ui.xml /tmp/ui.xml
 XY=$(python3 - <<'PY'
 import re
-x = open('out/ui.xml', encoding='utf-8').read()
+x = open('/tmp/ui.xml', encoding='utf-8').read()
 m = re.search(r'text="%60"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
 a, b, c, d = map(int, m.groups())
 print((a + c) // 2, (b + d) // 2)
@@ -30,12 +30,15 @@ tap() {
 }
 tap "%2000"
 adb exec-out screencap -p > out/ekran-onay.png
-tap "Anladım, aç"
+# Onay düğmesi ekranda büyük harfle yazılır; kimliğiyle bul
+adb shell uiautomator dump /sdcard/ui.xml
+adb pull /sdcard/ui.xml /tmp/ui.xml
+adb shell input tap $(python3 -c 'import re; m=re.search(r"android:id/button1\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", open("/tmp/ui.xml",encoding="utf-8").read()); a,b,c,d=map(int,m.groups()); print((a+c)//2,(b+d)//2)')
+sleep 3
 adb exec-out screencap -p > out/ekran-2000.png
 adb shell input swipe 500 1900 500 300 400
 sleep 2
 adb exec-out screencap -p > out/ekran-alt.png
 adb logcat -d -b crash > out/crash.txt
-rm out/ui.xml
 grep -q BoostService out/servis.txt
 ! grep -q "$PKG" out/crash.txt
