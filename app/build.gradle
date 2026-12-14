@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.dragony.sesyukseltici'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.dragony.sesyukseltici'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        // Kişisel kurulum anahtarı: güncellemeler eskisinin üstüne kurulabilsin diye depoda. Mağaza yayını için kullanma.
+        personal { storeFile file('personal.keystore'); storePassword 'android'; keyAlias 'personal'; keyPassword 'android' }
+    }
+    buildTypes { release { signingConfig signingConfigs.personal; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
