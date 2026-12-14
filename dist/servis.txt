@@ -1,12 +1,12 @@
 ACTIVITY MANAGER SERVICES (dumpsys activity services)
   User 0 active services:
-  * ServiceRecord{eca981c u0 com.dragony.sesyukseltici/.BoostService}
+  * ServiceRecord{6956b1d u0 com.dragony.sesyukseltici/.BoostService}
     intent={act=apply cmp=com.dragony.sesyukseltici/.BoostService}
     packageName=com.dragony.sesyukseltici
     processName=com.dragony.sesyukseltici
-    baseDir=/data/app/~~Nu-BNmrlyZOWVr3ZUwpCxQ==/com.dragony.sesyukseltici-2VV5Je-aL4TDS08o0IUp7A==/base.apk
+    baseDir=/data/app/~~v0dl24nBQo8sSOYxg394zQ==/com.dragony.sesyukseltici-6cTH8ailQDcSGehpDG3PUA==/base.apk
     dataDir=/data/user/0/com.dragony.sesyukseltici
-    app=ProcessRecord{c0f891e 2162:com.dragony.sesyukseltici/u0a141}
+    app=ProcessRecord{d39daa9 2227:com.dragony.sesyukseltici/u0a141}
     mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
     allowUiJobScheduling=true
     recentCallingPackage=com.dragony.sesyukseltici
@@ -15,7 +15,7 @@ ACTIVITY MANAGER SERVICES (dumpsys activity services)
     startForegroundCount=1
     infoAllowStartForeground=[callingPackage: com.dragony.sesyukseltici; callingUid: 10141; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=apply cmp=com.dragony.sesyukseltici/.BoostService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
     isForeground=true foregroundId=1 types=40000000 foregroundNoti=Notification(channel=boost shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0x00000000 actions=3 vis=PRIVATE)
-    createTime=-6s216ms startingBgTimeout=--
-    lastActivity=-6s216ms restartTime=-6s216ms createdFromFg=true
+    createTime=-6s333ms startingBgTimeout=--
+    lastActivity=-6s331ms restartTime=-6s331ms createdFromFg=true
     startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
  startCommandResult=1
